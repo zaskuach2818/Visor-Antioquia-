@@ -99,7 +99,7 @@ export async function loadConfig() {
     const code = (error as any)?.code ?? (error as any)?.status?.toString();
     const message = (error as any)?.message ?? String(error);
     if (code === "PGRST116" || message.includes("result contains 0 rows") || message.includes("0 rows")) {
-      return null; // treat empty table as no config
+      return null; 
     }
     throw error;
   }
